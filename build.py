@@ -11,7 +11,7 @@ BASE = "https://archivelab-kr.github.io/shortcutmanager"
 STORE = "https://apps.apple.com/app/id1469338310"
 MAIL = "archivelabapps@gmail.com"
 LANGS = {"en": "English", "ko": "한국어"}
-UPDATED = {"en": "November 24, 2026", "ko": "2026년 11월 24일"}
+UPDATED = {"en": "December 3, 2026", "ko": "2026년 12월 3일"}
 
 TEXT = {
     "en": {
@@ -42,11 +42,11 @@ TEXT = {
                                         "For a folder or file you put on the pie, the app keeps a bookmark macOS gives it so it can open that folder or file again. It does not read or copy other files.",
                                         "There is no account and no sync. Nothing of the above is sent to us or to anyone else."]),
             ("What is sent", ["To find and fix problems, the app sends anonymous crash reports and usage statistics through Google's Firebase (Crashlytics and Analytics).",
-                              "This includes: crash details, which features are used (for example that the pie was opened or a slice was changed, and the number of the slice), the app version, the macOS version, the Mac model, the language and the country, and a random ID for this installation.",
+                              "This includes: crash details, which features are used (for example that the pie was opened or a slice was changed, and the number of the slice), whether the full version is unlocked and whether by purchase or with a redeemed code, the app version, the macOS version, the Mac model, the language and the country, and a random ID for this installation.",
                               "It never includes: the names of your apps, folders or files, your shortcuts, or anything you type.",
                               "The data is not linked to your identity, is not used to track you across apps or websites, and is not sold or used for advertising."]),
             ("Turning it off", ["Open Settings › General and switch off \"Send anonymous crash reports and usage statistics\". From then on the app sends nothing."]),
-            ("Purchases", ["The purchase that unlocks all slices is handled by Apple. We do not receive your name, your Apple Account or your payment details; the app only learns whether the purchase is active."]),
+            ("Purchases", ["The purchase that unlocks all slices is handled by Apple. We do not receive your name, your Apple Account or your payment details; the app only learns whether the unlock is active and whether it was bought or redeemed with a code. That state is part of the usage statistics above, so it is not sent when they are switched off."]),
             ("Permissions", ["The app does not ask for Accessibility, Input Monitoring, Screen Recording or any other permission. It notices the Command key being tapped twice through the modifier-key state macOS reports; it cannot see what you type."]),
             ("Children", ["The app is not directed at children and collects no personal information from anyone."]),
             ("Changes and contact", ["If this policy changes, the new version is posted here with a new date.", f"Questions: {MAIL}"]),
@@ -92,11 +92,11 @@ TEXT = {
                              "파이에 넣은 폴더나 파일은, 다시 열 수 있도록 macOS가 주는 북마크만 보관합니다. 다른 파일을 읽거나 복사하지 않습니다.",
                              "계정이 없고 동기화도 없습니다. 위 내용은 저희나 다른 누구에게도 보내지 않습니다."]),
             ("보내는 것", ["문제를 찾아 고치기 위해, 익명 충돌 보고와 사용 통계를 Google의 Firebase(Crashlytics, Analytics)로 보냅니다.",
-                        "포함되는 것: 충돌 내용, 어떤 기능을 썼는지(예: 파이를 열었다, 칸을 바꿨다, 몇 번째 칸인지), 앱 버전, macOS 버전, Mac 모델, 언어와 국가, 이 설치를 구분하는 임의의 ID.",
+                        "포함되는 것: 충돌 내용, 어떤 기능을 썼는지(예: 파이를 열었다, 칸을 바꿨다, 몇 번째 칸인지), 모든 칸이 열려 있는지와 그것이 구입인지 코드로 받은 것인지, 앱 버전, macOS 버전, Mac 모델, 언어와 국가, 이 설치를 구분하는 임의의 ID.",
                         "포함되지 않는 것: 앱 · 폴더 · 파일의 이름, 단축키, 입력한 내용.",
                         "이 데이터는 사용자의 신원과 연결되지 않으며, 다른 앱이나 웹사이트에 걸친 추적에 쓰이지 않고, 판매하거나 광고에 쓰지 않습니다."]),
             ("끄는 방법", ["설정 › 일반에서 '익명 충돌 보고와 사용 통계 보내기'를 끄면, 그때부터 아무것도 보내지 않습니다."]),
-            ("구입", ["모든 칸을 여는 구입은 Apple이 처리합니다. 저희는 이름, Apple 계정, 결제 정보를 받지 않으며, 앱은 구입이 유효한지만 압니다."]),
+            ("구입", ["모든 칸을 여는 구입은 Apple이 처리합니다. 저희는 이름, Apple 계정, 결제 정보를 받지 않으며, 앱은 잠금 해제가 유효한지와 그것이 구입인지 코드로 받은 것인지만 압니다. 이 상태는 위의 사용 통계에 함께 보내므로, 사용 통계를 끄면 보내지 않습니다."]),
             ("권한", ["손쉬운 사용, 입력 모니터링, 화면 기록을 비롯한 어떤 권한도 요청하지 않습니다. Command를 두 번 누른 것은 macOS가 알려 주는 수식 키 상태로 알아채며, 입력하는 글자는 볼 수 없습니다."]),
             ("어린이", ["어린이를 대상으로 한 앱이 아니며, 누구에게서도 개인정보를 수집하지 않습니다."]),
             ("변경과 문의", ["이 방침이 바뀌면 새 날짜와 함께 이 페이지에 올립니다.", f"문의: {MAIL}"]),
