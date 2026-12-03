@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Builds the ShortcutManager website: index.html (language redirect) and <lang>/index.html, privacy.html, support.html.
+"""Builds the ShortcutManager website: index.html (language redirect) and <lang>/index.html, privacy.html, support.html, switch-apps.html.
 
-All text lives in TEXT below (English and Korean). Run after changing it:  python3 build.py
+All text lives in TEXT and GUIDE below (English and Korean). Run after changing it:  python3 build.py
 The pages are plain static files for GitHub Pages (https://archivelab-kr.github.io/shortcutmanager/)."""
 import html
 import os
@@ -19,7 +19,7 @@ TEXT = {
         "description": "ShortcutManager is a pie menu for your Mac: press Command twice and one of Q W E R A S D F opens your app, folder or file. One hand, two beats.",
         "lead": "Press Command twice and a pie of your favorite apps opens under the pointer. Press Q, W, E, R, A, S, D or F and the app is in front. One hand, two beats, no looking for icons.",
         "download": "Download on the Mac App Store", "requires": "macOS 14 or later · Apple silicon and Intel",
-        "nav_support": "Support", "nav_privacy": "Privacy",
+        "nav_support": "Support", "nav_privacy": "Privacy", "nav_guide": "Switching apps",
         "how": "How it works",
         "steps": [("Press Command twice", "Two quick taps of the left Command key open the pie where your pointer is. Holding the key, or using it in a shortcut like ⌘C, never opens it."),
                   ("Press the key on a slice", "Eight slices, eight keys under your left hand: Q W E R and A S D F. The app comes to the front. Press the same key again and it hides."),
@@ -70,7 +70,7 @@ TEXT = {
         "description": "ShortcutManager는 Mac용 파이 메뉴 런처입니다. Command를 두 번 누르고 Q W E R A S D F 중 하나를 누르면 앱 · 폴더 · 파일이 열립니다. 한 손으로, 두 박자에.",
         "lead": "Command를 두 번 누르면 자주 쓰는 앱이 담긴 파이가 커서 자리에 열립니다. Q, W, E, R, A, S, D, F 중 하나를 누르면 그 앱이 앞으로 옵니다. 한 손으로, 두 박자에, 아이콘을 찾지 않고.",
         "download": "Mac App Store에서 받기", "requires": "macOS 14 이상 · Apple Silicon과 Intel",
-        "nav_support": "지원", "nav_privacy": "개인정보",
+        "nav_support": "지원", "nav_privacy": "개인정보", "nav_guide": "앱 전환 방법",
         "how": "쓰는 방법",
         "steps": [("Command를 두 번 누릅니다", "왼쪽 Command를 빠르게 두 번 누르면 커서 자리에 파이가 열립니다. 키를 길게 누르거나 ⌘C 같은 단축키로 쓸 때는 열리지 않습니다."),
                   ("칸에 적힌 키를 누릅니다", "여덟 칸에 왼손 자리의 키 여덟 개, Q W E R과 A S D F. 그 앱이 앞으로 옵니다. 같은 키를 한 번 더 누르면 숨습니다."),
@@ -117,6 +117,152 @@ TEXT = {
     },
 }
 
+# 안내 글(switch-apps.html). 본문은 직접 쓴 HTML이라 이스케이프하지 않음. 앱 링크의 ct는 App Store Connect 캠페인 이름
+def store_link(ct):
+    return f"https://apps.apple.com/app/apple-store/id1469338310?pt=120201957&ct={ct}&mt=12"
+
+
+GUIDE = {
+    "en": {
+        "title": "How to switch apps on a Mac with one key: 7 ways compared",
+        "description": "Command-Tab, Spotlight, the Shortcuts app, Raycast, rcmd, Thor and ShortcutManager: how each one jumps to an app from the keyboard, what it costs and which permissions it needs.",
+        "lead": "Command-Tab works well with three apps open. With ten, you press Tab again and again and check the screen before you let go. "
+                "Here are the ways to jump straight to the app you want, from what is built into macOS to small apps that do only this. "
+                "I make ShortcutManager, the last one on the list, so I have also written where each of the others is the better choice.",
+        "sections": [
+            ("1. Command-Tab (built in)",
+             "<p>Hold <kbd>⌘</kbd> and press <kbd>Tab</kbd> to move through your open apps, most recently used first. "
+             "<kbd>⌘</kbd> <kbd>`</kbd> switches between the windows of the app in front. While the switcher is open, <kbd>H</kbd> hides the selected app and <kbd>Q</kbd> quits it. "
+             "A minimized window does not come back by itself: hold <kbd>Option</kbd> before you let go of <kbd>⌘</kbd>. "
+             '(<a href="https://support.apple.com/en-us/102650">Apple: Mac keyboard shortcuts</a>)</p>'
+             "<p><b>Good for</b> going back and forth between two or three apps. <b>Less good</b> with many apps open, because the order changes every time you switch.</p>"),
+            ("2. Spotlight (built in)",
+             "<p>Press <kbd>⌘</kbd> <kbd>Space</kbd>, type the first letters of the app and press <kbd>Return</kbd>. It finds every app, including ones you rarely use, and needs no setup. "
+             "Since macOS Tahoe, Spotlight also has an Apps view (<kbd>⌘</kbd> <kbd>1</kbd> while Spotlight is open), which replaces Launchpad.</p>"
+             "<p><b>Good for</b> apps you open now and then. <b>Less good</b> for the apps you switch to all day: it takes three or four keys and a glance every time.</p>"),
+            ("3. The Shortcuts app (built in)",
+             "<p>System Settings cannot give an app its own keyboard shortcut, but the Shortcuts app can. Make a new shortcut with the <i>Open App</i> action and choose the app, "
+             "then open the shortcut's details and choose <i>Add Keyboard Shortcut</i>. It then works in any app. "
+             '(<a href="https://support.apple.com/guide/shortcuts-mac/apd163eb9f95/mac">Shortcuts User Guide for Mac</a>)</p>'
+             "<p><b>Good for</b> a few apps when you don't want to install anything. <b>Less good</b> for many apps: you build a shortcut for each one, "
+             "remember a key combination for each, and some combinations are already taken by the system.</p>"),
+            ("4. Raycast hotkeys (free)",
+             '<p><a href="https://www.raycast.com">Raycast</a> is a launcher that many people use instead of Spotlight. Select an app in Raycast, press <kbd>⌘</kbd> <kbd>K</kbd>, '
+             "choose <i>Configure Command</i> and set a hotkey. The app then opens from anywhere while Raycast runs in the background. App hotkeys are part of the free version.</p>"
+             "<p><b>Good for</b> people who already use Raycast. <b>Less good</b> if app switching is all you want: Raycast does much more, and some of its features ask for Accessibility permission.</p>"),
+            ("5. rcmd",
+             '<p><a href="https://lowtechguys.com/rcmd/">rcmd</a> uses the right <kbd>⌘</kbd> key. Hold it and press the first letter of an app, S for Safari or M for Mail, '
+             "and you can change the letters. There is a free version and a one-time Pro license. It needs Accessibility permission. "
+             "The older Mac App Store version is now called rcmd (classic) and is no longer developed.</p>"
+             "<p><b>Good for</b> people who like the key to be the app's initial and don't mind granting Accessibility permission.</p>"),
+            ("6. Thor and other shortcut apps",
+             '<p><a href="https://github.com/gbammc/Thor">Thor</a> is free and open source: you give each app a global shortcut, and that is all it does. '
+             '<a href="https://manico.im">Manico</a> opens apps with Option and a number (free, with a paid Pro upgrade). '
+             '<a href="https://www.hammerspoon.org">Hammerspoon</a> lets you script it in Lua. '
+             '<a href="https://alt-tab.app">AltTab</a> replaces Command-Tab with a window switcher that shows previews. '
+             "Apptivate, which still appears in older lists, has not been updated since 2020 and is built for Intel Macs only, so I would not start with it today.</p>"),
+            ("7. ShortcutManager",
+             "<p>This is the one I make. Press the left <kbd>⌘</kbd> twice and a pie of eight apps opens under the pointer. "
+             "Each slice shows its key, <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> and <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd>, all under your left hand. "
+             "Press it and that app comes to the front; press it again and the app hides. A folder on a slice opens its files on a second ring.</p>"
+             "{pie}"
+             "<p>There is no chord to learn per app: the gesture is always the same, and the key is printed on the slice. Holding <kbd>⌘</kbd> or using it in a shortcut never opens the pie. "
+             "Any app can also get its own global shortcut, and ShortcutManager tells you when one clashes with a macOS shortcut. "
+             "It asks for no permission at all, not even Accessibility. Three slices and one shortcut are free; one purchase unlocks all eight slices and as many shortcuts as you like. No subscription.</p>"
+             "<p><b>Good for</b> the six to eight apps you switch between all day. <b>Less good</b> if you need more than eight apps on the pie, "
+             "or want each key to match the app's name: the keys are always Q W E R A S D F. "
+             f'<a href="{store_link("guide-en")}">ShortcutManager on the Mac App Store</a></p>'),
+            ("At a glance",
+             "<table><thead><tr><th>Way</th><th>How you open an app</th><th>Price</th><th>Permission</th></tr></thead><tbody>"
+             "<tr><td>Command-Tab</td><td>⌘ Tab, then Tab until it's selected</td><td>Built in</td><td>None</td></tr>"
+             "<tr><td>Spotlight</td><td>⌘ Space, type, Return</td><td>Built in</td><td>None</td></tr>"
+             "<tr><td>Shortcuts app</td><td>A shortcut you make for each app</td><td>Built in</td><td>None</td></tr>"
+             "<tr><td>Raycast</td><td>A hotkey you set for each app</td><td>Free</td><td>Accessibility for some features</td></tr>"
+             "<tr><td>rcmd</td><td>Right ⌘ + the app's letter</td><td>Free, Pro one-time</td><td>Accessibility</td></tr>"
+             "<tr><td>Thor</td><td>A shortcut you set for each app</td><td>Free</td><td>—</td></tr>"
+             "<tr><td>ShortcutManager</td><td>⌘ twice, then Q W E R A S D F</td><td>Free for 3, one-time purchase</td><td>None</td></tr>"
+             "</tbody></table>"),
+            ("Which one to pick",
+             "<ul><li>Two or three apps: Command-Tab is enough.</li>"
+             "<li>Apps you open once in a while: Spotlight.</li>"
+             "<li>A few fixed apps without installing anything: the Shortcuts app.</li>"
+             "<li>You already live in Raycast: its app hotkeys.</li>"
+             "<li>You want the app's initial as the key and are fine with Accessibility permission: rcmd.</li>"
+             "<li>One gesture for up to eight apps, with no permission to grant: ShortcutManager.</li></ul>"),
+        ],
+        "updated": "December 3, 2026",
+    },
+    "ko": {
+        "title": "Mac에서 키 하나로 앱 바꾸는 방법 7가지 비교",
+        "description": "Command-Tab, Spotlight, 단축어 앱, Raycast, rcmd, Thor, ShortcutManager로 키보드에서 바로 앱을 여는 방법과 가격, 필요한 권한을 비교합니다.",
+        "lead": "앱을 서너 개만 띄워 두면 Command-Tab으로 충분합니다. 하지만 열 개쯤 되면 Tab을 여러 번 누르고, 손을 떼기 전에 화면을 확인해야 합니다. "
+                "이 글에서는 원하는 앱으로 바로 가는 방법을 macOS에 들어 있는 기능부터 이 일만 하는 작은 앱까지 정리했습니다. "
+                "저는 목록 마지막에 있는 ShortcutManager를 만들고 있어서, 다른 방법이 더 나은 경우도 함께 적었습니다.",
+        "sections": [
+            ("1. Command-Tab (기본 기능)",
+             "<p><kbd>⌘</kbd>를 누른 채 <kbd>Tab</kbd>을 누르면 열린 앱을 최근에 쓴 순서대로 넘겨 볼 수 있습니다. "
+             "<kbd>⌘</kbd> <kbd>`</kbd>는 앞에 있는 앱의 창끼리 바꿉니다. 앱 전환기가 떠 있을 때 <kbd>H</kbd>를 누르면 고른 앱을 가리고, <kbd>Q</kbd>를 누르면 종료합니다. "
+             "최소화한 창은 저절로 돌아오지 않으므로, <kbd>⌘</kbd>에서 손을 떼기 전에 <kbd>Option</kbd>을 누르고 있어야 합니다. "
+             '(<a href="https://support.apple.com/ko-kr/102650">Apple: Mac 키보드 단축키</a>)</p>'
+             "<p><b>잘 맞는 경우</b>: 앱 두세 개를 오갈 때. <b>아쉬운 점</b>: 앱을 많이 띄워 두면 전환할 때마다 순서가 바뀝니다.</p>"),
+            ("2. Spotlight (기본 기능)",
+             "<p><kbd>⌘</kbd> <kbd>스페이스 바</kbd>를 누르고 앱 이름의 앞 글자 몇 개를 친 다음 <kbd>Return</kbd>을 누릅니다. 가끔 쓰는 앱까지 모두 찾아 주고, 따로 설정할 것도 없습니다. "
+             "macOS Tahoe부터는 Spotlight에 앱 보기(Spotlight를 연 채 <kbd>⌘</kbd> <kbd>1</kbd>)가 생겨 Launchpad를 대신합니다.</p>"
+             "<p><b>잘 맞는 경우</b>: 가끔 여는 앱. <b>아쉬운 점</b>: 하루 종일 오가는 앱에 쓰기에는 매번 키를 서너 번 누르고 화면을 봐야 합니다.</p>"),
+            ("3. 단축어 앱 (기본 기능)",
+             "<p>시스템 설정에서는 앱마다 키보드 단축키를 줄 수 없지만, 단축어 앱으로는 할 수 있습니다. 새 단축어에 <i>앱 열기</i> 동작을 넣고 앱을 고른 다음, "
+             "단축어 세부사항에서 <i>키보드 단축키 추가</i>를 고릅니다. 그러면 어느 앱에서든 그 단축키가 동작합니다. "
+             '(<a href="https://support.apple.com/ko-kr/guide/shortcuts-mac/apd163eb9f95/mac">Mac용 단축어 사용 설명서</a>)</p>'
+             "<p><b>잘 맞는 경우</b>: 아무것도 설치하지 않고 앱 몇 개만 지정할 때. <b>아쉬운 점</b>: 앱이 많으면 앱마다 단축어를 만들고 키 조합을 따로 외워야 하며, "
+             "시스템이 이미 쓰고 있는 조합은 지정할 수 없습니다.</p>"),
+            ("4. Raycast 단축키 (무료)",
+             '<p><a href="https://www.raycast.com">Raycast</a>는 Spotlight 대신 많이 쓰는 런처입니다. Raycast에서 앱을 고르고 <kbd>⌘</kbd> <kbd>K</kbd>를 누른 뒤 '
+             "<i>Configure Command</i>에서 단축키를 정하면, Raycast가 뒤에서 실행되는 동안 어디서든 그 앱이 열립니다. 앱 단축키는 무료 버전으로 쓸 수 있습니다.</p>"
+             "<p><b>잘 맞는 경우</b>: 이미 Raycast를 쓰고 있을 때. <b>아쉬운 점</b>: 앱 전환만 필요하다면 기능이 너무 많고, 일부 기능은 손쉬운 사용 권한을 요청합니다.</p>"),
+            ("5. rcmd",
+             '<p><a href="https://lowtechguys.com/rcmd/">rcmd</a>는 오른쪽 <kbd>⌘</kbd>를 씁니다. 오른쪽 <kbd>⌘</kbd>를 누른 채 앱 이름의 첫 글자(Safari는 S, Mail은 M)를 누르면 그 앱이 열리고, '
+             "글자는 바꿀 수 있습니다. 무료 버전과 한 번 결제하는 Pro가 있고, 손쉬운 사용 권한이 필요합니다. "
+             "예전 Mac App Store 버전은 이제 rcmd (classic)이라는 이름으로 남아 있고 더 개발되지 않습니다.</p>"
+             "<p><b>잘 맞는 경우</b>: 앱 이름 첫 글자를 키로 쓰는 방식이 좋고, 손쉬운 사용 권한을 줘도 괜찮을 때.</p>"),
+            ("6. Thor와 그 밖의 단축키 앱",
+             '<p><a href="https://github.com/gbammc/Thor">Thor</a>는 무료 오픈 소스 앱으로, 앱마다 전역 단축키를 주는 일만 합니다. '
+             '<a href="https://manico.im">Manico</a>는 Option과 숫자로 앱을 엽니다(무료, Pro는 유료). '
+             '<a href="https://www.hammerspoon.org">Hammerspoon</a>으로는 Lua 스크립트로 직접 만들 수 있고, '
+             '<a href="https://alt-tab.app">AltTab</a>은 Command-Tab을 창 미리보기가 나오는 전환기로 바꿔 줍니다. '
+             "예전 추천 목록에 자주 나오는 Apptivate는 2020년 이후 업데이트가 없고 Intel Mac용으로만 만들어져 있어서, 지금 새로 쓰기에는 권하지 않습니다.</p>"),
+            ("7. ShortcutManager",
+             "<p>제가 만드는 앱입니다. 왼쪽 <kbd>⌘</kbd>를 두 번 누르면 앱 여덟 개가 담긴 파이가 커서 자리에 열립니다. "
+             "칸마다 키가 적혀 있는데, 왼손 자리의 <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd>과 <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd>입니다. "
+             "키를 누르면 그 앱이 앞으로 오고, 한 번 더 누르면 숨습니다. 칸에 폴더를 넣으면 안의 파일이 바깥 고리에 나옵니다.</p>"
+             "{pie}"
+             "<p>앱마다 키 조합을 외울 필요가 없습니다. 동작은 늘 같고, 누를 키는 칸에 적혀 있습니다. <kbd>⌘</kbd>를 길게 누르거나 단축키로 쓸 때는 파이가 열리지 않습니다. "
+             "파이와 따로 앱마다 전역 단축키를 줄 수도 있고, macOS 단축키와 겹치면 알려 줍니다. "
+             "손쉬운 사용을 비롯해 어떤 권한도 요청하지 않습니다. 세 칸과 단축키 하나는 무료이고, 한 번 결제하면 여덟 칸 전부와 단축키를 원하는 만큼 쓸 수 있습니다. 구독이 아닙니다.</p>"
+             "<p><b>잘 맞는 경우</b>: 하루 종일 오가는 앱 여섯에서 여덟 개. <b>아쉬운 점</b>: 파이에 여덟 개보다 많이 넣을 수 없고, "
+             "키가 늘 Q W E R A S D F라서 앱 이름과 키를 맞출 수는 없습니다. "
+             f'<a href="{store_link("guide-ko")}">Mac App Store에서 ShortcutManager 보기</a></p>'),
+            ("한눈에 비교",
+             "<table><thead><tr><th>방법</th><th>앱을 여는 방법</th><th>가격</th><th>권한</th></tr></thead><tbody>"
+             "<tr><td>Command-Tab</td><td>⌘ Tab, 원하는 앱이 나올 때까지 Tab</td><td>기본 기능</td><td>없음</td></tr>"
+             "<tr><td>Spotlight</td><td>⌘ 스페이스 바, 이름 입력, Return</td><td>기본 기능</td><td>없음</td></tr>"
+             "<tr><td>단축어 앱</td><td>앱마다 직접 만든 단축키</td><td>기본 기능</td><td>없음</td></tr>"
+             "<tr><td>Raycast</td><td>앱마다 정한 단축키</td><td>무료</td><td>일부 기능에 손쉬운 사용</td></tr>"
+             "<tr><td>rcmd</td><td>오른쪽 ⌘ + 앱 첫 글자</td><td>무료, Pro는 한 번 결제</td><td>손쉬운 사용</td></tr>"
+             "<tr><td>Thor</td><td>앱마다 정한 단축키</td><td>무료</td><td>—</td></tr>"
+             "<tr><td>ShortcutManager</td><td>⌘ 두 번, 그리고 Q W E R A S D F</td><td>세 칸 무료, 한 번 결제</td><td>없음</td></tr>"
+             "</tbody></table>"),
+            ("무엇을 고를까",
+             "<ul><li>앱 두세 개를 오간다면 Command-Tab으로 충분합니다.</li>"
+             "<li>가끔 여는 앱은 Spotlight가 편합니다.</li>"
+             "<li>아무것도 설치하지 않고 앱 몇 개만 지정하려면 단축어 앱을 씁니다.</li>"
+             "<li>이미 Raycast를 쓰고 있다면 Raycast의 앱 단축키가 좋습니다.</li>"
+             "<li>앱 이름 첫 글자를 키로 쓰고 싶고 손쉬운 사용 권한을 줘도 괜찮다면 rcmd가 맞습니다.</li>"
+             "<li>권한 없이, 하나의 동작으로 앱 여덟 개까지 오가고 싶다면 ShortcutManager를 써 보세요.</li></ul>"),
+        ],
+        "updated": "2026년 12월 3일",
+    },
+}
+
 e = html.escape
 
 
@@ -149,6 +295,7 @@ def page(lang, name, title, description, body):
 <header class="top">
   <a class="brand" href="./"><img src="../assets/icon-256.png" alt="" width="34" height="34">ShortcutManager</a>
   <nav>
+    <a href="switch-apps.html">{e(t["nav_guide"])}</a>
     <a href="support.html">{e(t["nav_support"])}</a>
     <a href="privacy.html">{e(t["nav_privacy"])}</a>
     <select aria-label="Language" onchange="location.href=this.value">{options}</select>
@@ -157,7 +304,7 @@ def page(lang, name, title, description, body):
 <main>
 {body}
 </main>
-<footer><span>{e(t["footer"])}</span> · <a href="./">ShortcutManager</a> · <a href="support.html">{e(t["nav_support"])}</a> · <a href="privacy.html">{e(t["nav_privacy"])}</a></footer>
+<footer><span>{e(t["footer"])}</span> · <a href="./">ShortcutManager</a> · <a href="switch-apps.html">{e(t["nav_guide"])}</a> · <a href="support.html">{e(t["nav_support"])}</a> · <a href="privacy.html">{e(t["nav_privacy"])}</a></footer>
 </body>
 </html>
 """
@@ -202,6 +349,15 @@ def support(lang):
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in t["faq"])
     body = f'<article><h1>{e(t["support_title"])}</h1><p class="lead">{t["support_lead"]}</p>{faq}</article>'
     return page(lang, "support", f'{t["support_title"]} | ShortcutManager', html.unescape(t["support_lead"]).split("<")[0] + MAIL, body)
+
+
+def guide(lang):
+    g = GUIDE[lang]
+    pie = video(lang, "pie", TEXT[lang]["tagline"])
+    sections = "".join(f"<h2>{e(h)}</h2>{body.replace('{pie}', pie)}" for h, body in g["sections"])
+    body = (f'<article class="guide"><h1>{e(g["title"])}</h1><p class="lead">{g["lead"]}</p>{sections}'
+            f'<p class="small">{e(TEXT[lang]["updated"])}: {g["updated"]}</p></article>')
+    return page(lang, "switch-apps", g["title"], g["description"], body)
 
 
 INDEX = f"""<!doctype html>
@@ -265,6 +421,10 @@ article .lead { margin-left: 0; }
 .cards ul { margin: 0; padding-left: 20px; }
 .cards p + p { margin-top: 10px; }
 article { max-width: 720px; }
+.guide table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 14px 0; }
+.guide th, .guide td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.guide kbd { font: inherit; font-size: .9em; padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+.guide .demo { margin: 14px 0 22px; }
 details { border-bottom: 1px solid var(--line); padding: 14px 0; }
 summary { cursor: pointer; font-weight: 600; }
 details p { color: var(--muted); margin: 8px 0 0; }
@@ -287,7 +447,8 @@ for lang in LANGS:
     write(f"{lang}/index.html", home(lang))
     write(f"{lang}/privacy.html", privacy(lang))
     write(f"{lang}/support.html", support(lang))
-urls = [f"{BASE}/{lang}/{p}" for lang in LANGS for p in ("", "privacy.html", "support.html")]
+    write(f"{lang}/switch-apps.html", guide(lang))
+urls = [f"{BASE}/{lang}/{p}" for lang in LANGS for p in ("", "switch-apps.html", "privacy.html", "support.html")]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
-print("built", 1 + 3 * len(LANGS), "pages")
+print("built", 1 + 4 * len(LANGS), "pages")

@@ -36,6 +36,10 @@ article .lead { margin-left: 0; }
 .cards ul { margin: 0; padding-left: 20px; }
 .cards p + p { margin-top: 10px; }
 article { max-width: 720px; }
+.guide table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 14px 0; }
+.guide th, .guide td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.guide kbd { font: inherit; font-size: .9em; padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+.guide .demo { margin: 14px 0 22px; }
 details { border-bottom: 1px solid var(--line); padding: 14px 0; }
 summary { cursor: pointer; font-weight: 600; }
 details p { color: var(--muted); margin: 8px 0 0; }
