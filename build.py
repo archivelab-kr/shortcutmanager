@@ -11,7 +11,7 @@ BASE = "https://archivelab-kr.github.io/shortcutmanager"
 STORE = "https://apps.apple.com/app/id1469338310"
 MAIL = "archivelabapps@gmail.com"
 LANGS = {"en": "English", "ko": "한국어"}
-UPDATED = {"en": "December 3, 2026", "ko": "2026년 12월 3일"}
+UPDATED = {"en": "December 9, 2026", "ko": "2026년 12월 9일"}
 
 TEXT = {
     "en": {
@@ -192,7 +192,7 @@ GUIDE = {
              "<li>You want the app's initial as the key and are fine with Accessibility permission: rcmd.</li>"
              "<li>One gesture for up to sixteen apps, with no permission to grant: ShortcutManager.</li></ul>"),
         ],
-        "updated": "December 3, 2026",
+        "updated": "December 9, 2026",
     },
     "ko": {
         "title": "Mac에서 키 하나로 앱 바꾸는 방법 7가지 비교",
@@ -261,7 +261,7 @@ GUIDE = {
              "<li>앱 이름 첫 글자를 키로 쓰고 싶고 손쉬운 사용 권한을 줘도 괜찮다면 rcmd가 맞습니다.</li>"
              "<li>권한 없이, 하나의 동작으로 앱 열여섯 개까지 오가고 싶다면 ShortcutManager를 써 보세요.</li></ul>"),
         ],
-        "updated": "2026년 12월 3일",
+        "updated": "2026년 12월 9일",
     },
 }
 
