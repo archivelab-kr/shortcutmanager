@@ -11,7 +11,7 @@ BASE = "https://archivelab-kr.github.io/shortcutmanager"
 STORE = "https://apps.apple.com/app/id1469338310"
 MAIL = "archivelabapps@gmail.com"
 LANGS = {"en": "English", "ko": "한국어"}
-UPDATED = {"en": "November 24, 2026", "ko": "2026년 11월 24일"}
+UPDATED = {"en": "December 9, 2026", "ko": "2026년 12월 9일"}
 
 TEXT = {
     "en": {
@@ -23,14 +23,14 @@ TEXT = {
         "how": "How it works",
         "steps": [("Press Command twice", "Two quick taps of the left Command key open the pie where your pointer is. Holding the key, or using it in a shortcut like ⌘C, never opens it."),
                   ("Press the key on a slice", "Eight slices, eight keys under your left hand: Q W E R and A S D F. The app comes to the front. Press the same key again and it hides."),
-                  ("Folders open once more", "Put a folder on a slice and its files appear on a second ring. One more key opens the file.")],
+                  ("Press 2 for the back", "The pie has a back with eight more slices: 2 turns it over and 1 brings back the front. A scroll over the pie turns it too.")],
         "setup": "Set up in a minute",
-        "setup_text": "The first time, the pie is filled with the apps you are using. In Settings you see the pie itself: click a slice and choose what goes there. Apps that are running are listed first.",
+        "setup_text": "The first time, the pie is filled with the apps you are using. In Settings you see the pie itself: click a slice and choose what goes there, and choose Back (2) above the pie to fill the back. Apps that are running are listed first, and a folder on a slice opens in Finder.",
         "shortcut": "Any app, a shortcut of its own",
         "shortcut_text": "Besides the pie, any app can have its own global shortcut. ShortcutManager tells you when it collides with a macOS shortcut or with another of your apps. Shortcuts from ShortcutManager 1.0 are carried over.",
         "price": "Free, and one purchase",
         "price_items": ["Free: three slices of the pie (Q, W, E) and one shortcut of your own.",
-                        "One purchase, once, unlocks all eight slices and as many shortcuts as you like.", "No subscription. No account."],
+                        "One purchase, once, unlocks all sixteen slices, front and back, and as many shortcuts as you like.", "No subscription. No account."],
         "private": "Private by design",
         "private_text": "The app asks for no permission at all: no Accessibility, no Input Monitoring, no Screen Recording. What is on your pie stays on your Mac.",
         "private_link": "Read the privacy policy",
@@ -42,11 +42,11 @@ TEXT = {
                                         "For a folder or file you put on the pie, the app keeps a bookmark macOS gives it so it can open that folder or file again. It does not read or copy other files.",
                                         "There is no account and no sync. Nothing of the above is sent to us or to anyone else."]),
             ("What is sent", ["To find and fix problems, the app sends anonymous crash reports and usage statistics through Google's Firebase (Crashlytics and Analytics).",
-                              "This includes: crash details, which features are used (for example that the pie was opened or a slice was changed, and the number of the slice), the app version, the macOS version, the Mac model, the language and the country, and a random ID for this installation.",
+                              "This includes: crash details, which features are used (for example that the pie was opened or a slice was changed, and the number of the slice), whether the full version is unlocked and whether by purchase or with a redeemed code, the app version, the macOS version, the Mac model, the language and the country, and a random ID for this installation.",
                               "It never includes: the names of your apps, folders or files, your shortcuts, or anything you type.",
                               "The data is not linked to your identity, is not used to track you across apps or websites, and is not sold or used for advertising."]),
             ("Turning it off", ["Open Settings › General and switch off \"Send anonymous crash reports and usage statistics\". From then on the app sends nothing."]),
-            ("Purchases", ["The purchase that unlocks all slices is handled by Apple. We do not receive your name, your Apple Account or your payment details; the app only learns whether the purchase is active."]),
+            ("Purchases", ["The purchase that unlocks all slices is handled by Apple. We do not receive your name, your Apple Account or your payment details; the app only learns whether the unlock is active and whether it was bought or redeemed with a code. That state is part of the usage statistics above, so it is not sent when they are switched off."]),
             ("Permissions", ["The app does not ask for Accessibility, Input Monitoring, Screen Recording or any other permission. It notices the Command key being tapped twice through the modifier-key state macOS reports; it cannot see what you type."]),
             ("Children", ["The app is not directed at children and collects no personal information from anyone."]),
             ("Changes and contact", ["If this policy changes, the new version is posted here with a new date.", f"Questions: {MAIL}"]),
@@ -55,7 +55,8 @@ TEXT = {
         "support_lead": f"Write to <a href=\"mailto:{MAIL}\">{MAIL}</a> and we'll help. Please include your macOS version and what you were doing when the problem happened.",
         "faq": [
             ("The pie does not open", "Tap the left Command key twice, quickly, without pressing anything else. Holding the key does not count. You can choose another key in Settings › Options. Check that ShortcutManager is running: its icon is in the menu bar."),
-            ("How do I change what is on a slice?", "Open Settings from the menu bar icon (or press comma while the pie is open). On the Pie tab, click a slice and choose an app, a folder or a file. \"Leave it empty\" clears it."),
+            ("How do I change what is on a slice?", "Open Settings from the menu bar icon, or click the center of the pie (comma works too while the pie is open). On the Pie tab, click a slice and choose an app, a folder or a file. \"Leave it empty\" clears it."),
+            ("How do I use the back of the pie?", "With the pie open, press 2 for the back and 1 for the front, or scroll over the pie. The back starts empty: in Settings › Pie, choose Back (2) above the pie and click a slice. The back is part of the purchase."),
             ("A shortcut is not accepted", "A shortcut needs Command or Control; macOS does not give apps from the App Store shortcuts with only Option or Shift. If nothing happens when you press the keys, another app is already using that combination."),
             ("Some slices show a lock", "Three slices (Q, W, E) and one shortcut are free. Choose a locked slice, or Settings › General › \"Unlock everything…\", to buy the unlock once."),
             ("I bought the unlock on another Mac", "Open the unlock window and choose \"Restore Purchase\" while signed in to the same Apple Account."),
@@ -74,13 +75,13 @@ TEXT = {
         "how": "쓰는 방법",
         "steps": [("Command를 두 번 누릅니다", "왼쪽 Command를 빠르게 두 번 누르면 커서 자리에 파이가 열립니다. 키를 길게 누르거나 ⌘C 같은 단축키로 쓸 때는 열리지 않습니다."),
                   ("칸에 적힌 키를 누릅니다", "여덟 칸에 왼손 자리의 키 여덟 개, Q W E R과 A S D F. 그 앱이 앞으로 옵니다. 같은 키를 한 번 더 누르면 숨습니다."),
-                  ("폴더는 한 번 더 펼쳐집니다", "칸에 폴더를 넣으면 안의 파일이 바깥 고리에 나옵니다. 키를 하나 더 누르면 그 파일이 열립니다.")],
+                  ("2를 누르면 뒷면이 나옵니다", "파이 뒷면에 여덟 칸이 더 있습니다. 2를 누르면 뒷면으로, 1을 누르면 앞면으로 돌아갑니다. 파이 위에서 스크롤해도 뒤집힙니다.")],
         "setup": "1분이면 끝나는 설정",
-        "setup_text": "처음 실행하면 지금 쓰는 앱으로 파이가 채워져 있습니다. 설정에는 파이가 그대로 그려져 있어서, 칸을 누르고 넣을 것을 고르면 됩니다. 실행 중인 앱이 맨 위에 나옵니다.",
+        "setup_text": "처음 실행하면 지금 쓰는 앱으로 파이가 채워져 있습니다. 설정에는 파이가 그대로 그려져 있어서, 칸을 누르고 넣을 것을 고르면 됩니다. 뒷면은 파이 위의 '뒷면 (2)'를 골라 채웁니다. 실행 중인 앱이 맨 위에 나오고, 폴더 칸을 고르면 Finder에서 그 폴더가 열립니다.",
         "shortcut": "원하는 앱에 원하는 단축키",
         "shortcut_text": "파이와 별개로, 어느 앱에든 전용 전역 단축키를 줄 수 있습니다. macOS 단축키나 다른 앱의 단축키와 겹치면 알려 줍니다. ShortcutManager 1.0의 단축키는 그대로 이어받습니다.",
         "price": "무료와 한 번의 결제",
-        "price_items": ["무료: 파이 세 칸(Q, W, E)과 전용 단축키 하나.", "한 번 결제하면 여덟 칸 전부와 전용 단축키를 원하는 만큼 쓸 수 있습니다.", "구독이 아닙니다. 계정도 없습니다."],
+        "price_items": ["무료: 파이 세 칸(Q, W, E)과 전용 단축키 하나.", "한 번 결제하면 앞뒤 열여섯 칸 전부와 전용 단축키를 원하는 만큼 쓸 수 있습니다.", "구독이 아닙니다. 계정도 없습니다."],
         "private": "개인정보를 지키는 설계",
         "private_text": "어떤 권한도 묻지 않습니다. 손쉬운 사용, 입력 모니터링, 화면 기록 권한이 필요 없습니다. 파이에 담은 것은 Mac에만 남습니다.",
         "private_link": "개인정보 처리방침 보기",
@@ -92,11 +93,11 @@ TEXT = {
                              "파이에 넣은 폴더나 파일은, 다시 열 수 있도록 macOS가 주는 북마크만 보관합니다. 다른 파일을 읽거나 복사하지 않습니다.",
                              "계정이 없고 동기화도 없습니다. 위 내용은 저희나 다른 누구에게도 보내지 않습니다."]),
             ("보내는 것", ["문제를 찾아 고치기 위해, 익명 충돌 보고와 사용 통계를 Google의 Firebase(Crashlytics, Analytics)로 보냅니다.",
-                        "포함되는 것: 충돌 내용, 어떤 기능을 썼는지(예: 파이를 열었다, 칸을 바꿨다, 몇 번째 칸인지), 앱 버전, macOS 버전, Mac 모델, 언어와 국가, 이 설치를 구분하는 임의의 ID.",
+                        "포함되는 것: 충돌 내용, 어떤 기능을 썼는지(예: 파이를 열었다, 칸을 바꿨다, 몇 번째 칸인지), 모든 칸이 열려 있는지와 그것이 구입인지 코드로 받은 것인지, 앱 버전, macOS 버전, Mac 모델, 언어와 국가, 이 설치를 구분하는 임의의 ID.",
                         "포함되지 않는 것: 앱 · 폴더 · 파일의 이름, 단축키, 입력한 내용.",
                         "이 데이터는 사용자의 신원과 연결되지 않으며, 다른 앱이나 웹사이트에 걸친 추적에 쓰이지 않고, 판매하거나 광고에 쓰지 않습니다."]),
             ("끄는 방법", ["설정 › 일반에서 '익명 충돌 보고와 사용 통계 보내기'를 끄면, 그때부터 아무것도 보내지 않습니다."]),
-            ("구입", ["모든 칸을 여는 구입은 Apple이 처리합니다. 저희는 이름, Apple 계정, 결제 정보를 받지 않으며, 앱은 구입이 유효한지만 압니다."]),
+            ("구입", ["모든 칸을 여는 구입은 Apple이 처리합니다. 저희는 이름, Apple 계정, 결제 정보를 받지 않으며, 앱은 잠금 해제가 유효한지와 그것이 구입인지 코드로 받은 것인지만 압니다. 이 상태는 위의 사용 통계에 함께 보내므로, 사용 통계를 끄면 보내지 않습니다."]),
             ("권한", ["손쉬운 사용, 입력 모니터링, 화면 기록을 비롯한 어떤 권한도 요청하지 않습니다. Command를 두 번 누른 것은 macOS가 알려 주는 수식 키 상태로 알아채며, 입력하는 글자는 볼 수 없습니다."]),
             ("어린이", ["어린이를 대상으로 한 앱이 아니며, 누구에게서도 개인정보를 수집하지 않습니다."]),
             ("변경과 문의", ["이 방침이 바뀌면 새 날짜와 함께 이 페이지에 올립니다.", f"문의: {MAIL}"]),
@@ -105,7 +106,8 @@ TEXT = {
         "support_lead": f"<a href=\"mailto:{MAIL}\">{MAIL}</a>로 보내 주시면 도와 드리겠습니다. macOS 버전과, 문제가 생겼을 때 무엇을 하고 있었는지 함께 적어 주세요.",
         "faq": [
             ("파이가 열리지 않습니다", "왼쪽 Command를 다른 키 없이 빠르게 두 번 누릅니다. 길게 누르는 것은 해당하지 않습니다. 설정 › 옵션에서 다른 키로 바꿀 수 있습니다. ShortcutManager가 실행 중인지도 확인해 주세요(메뉴 막대에 아이콘이 있습니다)."),
-            ("칸에 넣은 것을 바꾸려면?", "메뉴 막대 아이콘에서 설정을 엽니다(파이가 열린 채 쉼표를 눌러도 됩니다). 파이 탭에서 칸을 누르고 앱 · 폴더 · 파일을 고릅니다. '비워 두기'를 누르면 비웁니다."),
+            ("칸에 넣은 것을 바꾸려면?", "메뉴 막대 아이콘에서 설정을 열거나 파이 가운데를 클릭합니다(파이가 열린 채 쉼표를 눌러도 됩니다). 파이 탭에서 칸을 누르고 앱 · 폴더 · 파일을 고릅니다. '비워 두기'를 누르면 비웁니다."),
+            ("파이 뒷면은 어떻게 쓰나요?", "파이가 열린 채 2를 누르면 뒷면, 1을 누르면 앞면이 나옵니다. 파이 위에서 스크롤해도 됩니다. 뒷면은 처음에 비어 있으므로, 설정 › 파이에서 파이 위의 '뒷면 (2)'를 고르고 칸을 눌러 채웁니다. 뒷면은 결제하면 쓸 수 있습니다."),
             ("단축키가 지정되지 않습니다", "단축키에는 Command나 Control이 들어가야 합니다. macOS는 App Store 앱에 Option이나 Shift만으로 된 단축키를 주지 않습니다. 키를 눌러도 반응이 없으면 다른 앱이 그 조합을 이미 쓰고 있는 것입니다."),
             ("자물쇠가 붙은 칸이 있습니다", "세 칸(Q, W, E)과 전용 단축키 하나가 무료입니다. 잠긴 칸을 고르거나 설정 › 일반 › '전부 잠금 해제…'에서 한 번 결제하면 모두 열립니다."),
             ("다른 Mac에서 이미 결제했습니다", "같은 Apple 계정으로 로그인한 상태에서 잠금 해제 창의 '구입 복원'을 누릅니다."),
@@ -162,14 +164,14 @@ GUIDE = {
              '<a href="https://alt-tab.app">AltTab</a> replaces Command-Tab with a window switcher that shows previews. '
              "Apptivate, which still appears in older lists, has not been updated since 2020 and is built for Intel Macs only, so I would not start with it today.</p>"),
             ("7. ShortcutManager",
-             "<p>This is the one I make. Press the left <kbd>⌘</kbd> twice and a pie of eight apps opens under the pointer. "
+             "<p>This is the one I make. Press the left <kbd>⌘</kbd> twice and a pie of eight apps opens under the pointer, with eight more on its back. "
              "Each slice shows its key, <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> and <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd>, all under your left hand. "
-             "Press it and that app comes to the front; press it again and the app hides. A folder on a slice opens its files on a second ring.</p>"
+             "Press it and that app comes to the front; press it again and the app hides. Press <kbd>2</kbd> to turn the pie over and <kbd>1</kbd> to come back to the front. A folder on a slice opens in Finder.</p>"
              "{pie}"
              "<p>There is no chord to learn per app: the gesture is always the same, and the key is printed on the slice. Holding <kbd>⌘</kbd> or using it in a shortcut never opens the pie. "
              "Any app can also get its own global shortcut, and ShortcutManager tells you when one clashes with a macOS shortcut. "
-             "It asks for no permission at all, not even Accessibility. Three slices and one shortcut are free; one purchase unlocks all eight slices and as many shortcuts as you like. No subscription.</p>"
-             "<p><b>Good for</b> the six to eight apps you switch between all day. <b>Less good</b> if you need more than eight apps on the pie, "
+             "It asks for no permission at all, not even Accessibility. Three slices and one shortcut are free; one purchase unlocks all sixteen slices and as many shortcuts as you like. No subscription.</p>"
+             "<p><b>Good for</b> the apps you switch between all day, up to sixteen. <b>Less good</b> if you need more than sixteen apps on the pie, "
              "or want each key to match the app's name: the keys are always Q W E R A S D F. "
              f'<a href="{store_link("guide-en")}">ShortcutManager on the Mac App Store</a></p>'),
             ("At a glance",
@@ -188,9 +190,9 @@ GUIDE = {
              "<li>A few fixed apps without installing anything: the Shortcuts app.</li>"
              "<li>You already live in Raycast: its app hotkeys.</li>"
              "<li>You want the app's initial as the key and are fine with Accessibility permission: rcmd.</li>"
-             "<li>One gesture for up to eight apps, with no permission to grant: ShortcutManager.</li></ul>"),
+             "<li>One gesture for up to sixteen apps, with no permission to grant: ShortcutManager.</li></ul>"),
         ],
-        "updated": "December 3, 2026",
+        "updated": "December 9, 2026",
     },
     "ko": {
         "title": "Mac에서 키 하나로 앱 바꾸는 방법 7가지 비교",
@@ -231,14 +233,14 @@ GUIDE = {
              '<a href="https://alt-tab.app">AltTab</a>은 Command-Tab을 창 미리보기가 나오는 전환기로 바꿔 줍니다. '
              "예전 추천 목록에 자주 나오는 Apptivate는 2020년 이후 업데이트가 없고 Intel Mac용으로만 만들어져 있어서, 지금 새로 쓰기에는 권하지 않습니다.</p>"),
             ("7. ShortcutManager",
-             "<p>제가 만드는 앱입니다. 왼쪽 <kbd>⌘</kbd>를 두 번 누르면 앱 여덟 개가 담긴 파이가 커서 자리에 열립니다. "
+             "<p>제가 만드는 앱입니다. 왼쪽 <kbd>⌘</kbd>를 두 번 누르면 앱 여덟 개가 담긴 파이가 커서 자리에 열리고, 뒷면에 여덟 개가 더 있습니다. "
              "칸마다 키가 적혀 있는데, 왼손 자리의 <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd>과 <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd>입니다. "
-             "키를 누르면 그 앱이 앞으로 오고, 한 번 더 누르면 숨습니다. 칸에 폴더를 넣으면 안의 파일이 바깥 고리에 나옵니다.</p>"
+             "키를 누르면 그 앱이 앞으로 오고, 한 번 더 누르면 숨습니다. <kbd>2</kbd>를 누르면 파이가 뒷면으로, <kbd>1</kbd>을 누르면 앞면으로 돌아갑니다. 칸에 폴더를 넣으면 Finder에서 그 폴더가 열립니다.</p>"
              "{pie}"
              "<p>앱마다 키 조합을 외울 필요가 없습니다. 동작은 늘 같고, 누를 키는 칸에 적혀 있습니다. <kbd>⌘</kbd>를 길게 누르거나 단축키로 쓸 때는 파이가 열리지 않습니다. "
              "파이와 따로 앱마다 전역 단축키를 줄 수도 있고, macOS 단축키와 겹치면 알려 줍니다. "
-             "손쉬운 사용을 비롯해 어떤 권한도 요청하지 않습니다. 세 칸과 단축키 하나는 무료이고, 한 번 결제하면 여덟 칸 전부와 단축키를 원하는 만큼 쓸 수 있습니다. 구독이 아닙니다.</p>"
-             "<p><b>잘 맞는 경우</b>: 하루 종일 오가는 앱 여섯에서 여덟 개. <b>아쉬운 점</b>: 파이에 여덟 개보다 많이 넣을 수 없고, "
+             "손쉬운 사용을 비롯해 어떤 권한도 요청하지 않습니다. 세 칸과 단축키 하나는 무료이고, 한 번 결제하면 앞뒤 열여섯 칸 전부와 단축키를 원하는 만큼 쓸 수 있습니다. 구독이 아닙니다.</p>"
+             "<p><b>잘 맞는 경우</b>: 하루 종일 오가는 앱 열여섯 개까지. <b>아쉬운 점</b>: 파이에 열여섯 개보다 많이 넣을 수 없고, "
              "키가 늘 Q W E R A S D F라서 앱 이름과 키를 맞출 수는 없습니다. "
              f'<a href="{store_link("guide-ko")}">Mac App Store에서 ShortcutManager 보기</a></p>'),
             ("한눈에 비교",
@@ -257,9 +259,9 @@ GUIDE = {
              "<li>아무것도 설치하지 않고 앱 몇 개만 지정하려면 단축어 앱을 씁니다.</li>"
              "<li>이미 Raycast를 쓰고 있다면 Raycast의 앱 단축키가 좋습니다.</li>"
              "<li>앱 이름 첫 글자를 키로 쓰고 싶고 손쉬운 사용 권한을 줘도 괜찮다면 rcmd가 맞습니다.</li>"
-             "<li>권한 없이, 하나의 동작으로 앱 여덟 개까지 오가고 싶다면 ShortcutManager를 써 보세요.</li></ul>"),
+             "<li>권한 없이, 하나의 동작으로 앱 열여섯 개까지 오가고 싶다면 ShortcutManager를 써 보세요.</li></ul>"),
         ],
-        "updated": "2026년 12월 3일",
+        "updated": "2026년 12월 9일",
     },
 }
 
