@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Builds the ShortcutManager website: index.html (language redirect) and <lang>/index.html, privacy.html, support.html, switch-apps.html.
+"""Builds the ShortcutManager website: index.html (language redirect) and <lang>/index.html, privacy.html, support.html, switch-apps.html, command-tab.html.
 
-All text lives in TEXT and GUIDE below (English and Korean). Run after changing it:  python3 build.py
+All text lives in TEXT and GUIDES below (English and Korean). Run after changing it:  python3 build.py
 The pages are plain static files for GitHub Pages (https://archivelab-kr.github.io/shortcutmanager/)."""
 import html
 import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://archivelab-kr.github.io/shortcutmanager"
-STORE = "https://apps.apple.com/app/id1469338310"
 MAIL = "archivelabapps@gmail.com"
 LANGS = {"en": "English", "ko": "한국어"}
 UPDATED = {"en": "December 9, 2026", "ko": "2026년 12월 9일"}
@@ -17,12 +16,12 @@ TEXT = {
     "en": {
         "tagline": "Command twice. Then one key.",
         "description": "ShortcutManager is a pie menu for your Mac: press Command twice and one of Q W E R A S D F opens your app, folder or file. One hand, two beats.",
-        "lead": "Press Command twice and a pie of your favorite apps opens under the pointer. Press Q, W, E, R, A, S, D or F and the app is in front. One hand, two beats, no looking for icons.",
+        "lead": "Just double-tap ⌘ and a menu opens right at your cursor. Press Q, W, E, R, A, S, D or F and the app opens the moment you press. Press again to go back.",
         "download": "Download on the Mac App Store", "requires": "macOS 14 or later · Apple silicon and Intel",
         "nav_support": "Support", "nav_privacy": "Privacy", "nav_guide": "Switching apps",
         "how": "How it works",
         "steps": [("Press Command twice", "Two quick taps of the left Command key open the pie where your pointer is. Holding the key, or using it in a shortcut like ⌘C, never opens it."),
-                  ("Press the key on a slice", "Eight slices, eight keys under your left hand: Q W E R and A S D F. The app comes to the front. Press the same key again and it hides."),
+                  ("Press the key on a slice", "Eight slices, eight keys under your left hand: Q W E R and A S D F. The app opens the moment you press. Press the same key again to go back to what you were doing."),
                   ("Press 2 for the back", "The pie has a back with eight more slices: 2 turns it over and 1 brings back the front. A scroll over the pie turns it too.")],
         "setup": "Set up in a minute",
         "setup_text": "The first time, the pie is filled with the apps you are using. In Settings you see the pie itself: click a slice and choose what goes there, and choose Back (2) above the pie to fill the back. Apps that are running are listed first, and a folder on a slice opens in Finder.",
@@ -69,12 +68,12 @@ TEXT = {
     "ko": {
         "tagline": "⌘ 두 번, 그리고 키 하나",
         "description": "ShortcutManager는 Mac용 파이 메뉴 런처입니다. Command를 두 번 누르고 Q W E R A S D F 중 하나를 누르면 앱 · 폴더 · 파일이 열립니다. 한 손으로, 두 박자에.",
-        "lead": "Command를 두 번 누르면 자주 쓰는 앱이 담긴 파이가 커서 자리에 열립니다. Q, W, E, R, A, S, D, F 중 하나를 누르면 그 앱이 앞으로 옵니다. 한 손으로, 두 박자에, 아이콘을 찾지 않고.",
+        "lead": "⌘만 두 번 누르면 마우스 끝에 바로 메뉴가 뜹니다. Q, W, E, R, A, S, D, F 중 하나를 누르자마자 바로 실행되고, 다시 누르면 보던 화면으로 돌아갑니다.",
         "download": "Mac App Store에서 받기", "requires": "macOS 14 이상 · Apple Silicon과 Intel",
         "nav_support": "지원", "nav_privacy": "개인정보", "nav_guide": "앱 전환 방법",
         "how": "쓰는 방법",
         "steps": [("Command를 두 번 누릅니다", "왼쪽 Command를 빠르게 두 번 누르면 커서 자리에 파이가 열립니다. 키를 길게 누르거나 ⌘C 같은 단축키로 쓸 때는 열리지 않습니다."),
-                  ("칸에 적힌 키를 누릅니다", "여덟 칸에 왼손 자리의 키 여덟 개, Q W E R과 A S D F. 그 앱이 앞으로 옵니다. 같은 키를 한 번 더 누르면 숨습니다."),
+                  ("칸에 적힌 키를 누릅니다", "여덟 칸에 왼손 자리의 키 여덟 개, Q W E R과 A S D F. 누르자마자 바로 실행되고, 같은 키를 다시 누르면 보던 화면으로 돌아갑니다."),
                   ("2를 누르면 뒷면이 나옵니다", "파이 뒷면에 여덟 칸이 더 있습니다. 2를 누르면 뒷면으로, 1을 누르면 앞면으로 돌아갑니다. 파이 위에서 스크롤해도 뒤집힙니다.")],
         "setup": "1분이면 끝나는 설정",
         "setup_text": "처음 실행하면 지금 쓰는 앱으로 파이가 채워져 있습니다. 설정에는 파이가 그대로 그려져 있어서, 칸을 누르고 넣을 것을 고르면 됩니다. 뒷면은 파이 위의 '뒷면 (2)'를 골라 채웁니다. 실행 중인 앱이 맨 위에 나오고, 폴더 칸을 고르면 Finder에서 그 폴더가 열립니다.",
@@ -137,7 +136,7 @@ GUIDE = {
              "<kbd>⌘</kbd> <kbd>`</kbd> switches between the windows of the app in front. While the switcher is open, <kbd>H</kbd> hides the selected app and <kbd>Q</kbd> quits it. "
              "A minimized window does not come back by itself: hold <kbd>Option</kbd> before you let go of <kbd>⌘</kbd>. "
              '(<a href="https://support.apple.com/en-us/102650">Apple: Mac keyboard shortcuts</a>)</p>'
-             "<p><b>Good for</b> going back and forth between two or three apps. <b>Less good</b> with many apps open, because the order changes every time you switch.</p>"),
+             "<p><b>Good for</b> going back and forth between two or three apps. <b>Less good</b> with many apps open, because the order changes every time you switch. <a href=\"command-tab.html\">Minimized windows and more Command-Tab keys</a></p>"),
             ("2. Spotlight (built in)",
              "<p>Press <kbd>⌘</kbd> <kbd>Space</kbd>, type the first letters of the app and press <kbd>Return</kbd>. It finds every app, including ones you rarely use, and needs no setup. "
              "Since macOS Tahoe, Spotlight also has an Apps view (<kbd>⌘</kbd> <kbd>1</kbd> while Spotlight is open), which replaces Launchpad.</p>"
@@ -166,7 +165,7 @@ GUIDE = {
             ("7. ShortcutManager",
              "<p>This is the one I make. Press the left <kbd>⌘</kbd> twice and a pie of eight apps opens under the pointer, with eight more on its back. "
              "Each slice shows its key, <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> and <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd>, all under your left hand. "
-             "Press it and that app comes to the front; press it again and the app hides. Press <kbd>2</kbd> to turn the pie over and <kbd>1</kbd> to come back to the front. A folder on a slice opens in Finder.</p>"
+             "Press it and the app opens the moment you press; press it again to go back to what you were doing. Press <kbd>2</kbd> to turn the pie over and <kbd>1</kbd> to come back to the front. A folder on a slice opens in Finder.</p>"
              "{pie}"
              "<p>There is no chord to learn per app: the gesture is always the same, and the key is printed on the slice. Holding <kbd>⌘</kbd> or using it in a shortcut never opens the pie. "
              "Any app can also get its own global shortcut, and ShortcutManager tells you when one clashes with a macOS shortcut. "
@@ -206,7 +205,7 @@ GUIDE = {
              "<kbd>⌘</kbd> <kbd>`</kbd>는 앞에 있는 앱의 창끼리 바꿉니다. 앱 전환기가 떠 있을 때 <kbd>H</kbd>를 누르면 고른 앱을 가리고, <kbd>Q</kbd>를 누르면 종료합니다. "
              "최소화한 창은 저절로 돌아오지 않으므로, <kbd>⌘</kbd>에서 손을 떼기 전에 <kbd>Option</kbd>을 누르고 있어야 합니다. "
              '(<a href="https://support.apple.com/ko-kr/102650">Apple: Mac 키보드 단축키</a>)</p>'
-             "<p><b>잘 맞는 경우</b>: 앱 두세 개를 오갈 때. <b>아쉬운 점</b>: 앱을 많이 띄워 두면 전환할 때마다 순서가 바뀝니다.</p>"),
+             "<p><b>잘 맞는 경우</b>: 앱 두세 개를 오갈 때. <b>아쉬운 점</b>: 앱을 많이 띄워 두면 전환할 때마다 순서가 바뀝니다. <a href=\"command-tab.html\">최소화한 창 열기와 다른 키 보기</a></p>"),
             ("2. Spotlight (기본 기능)",
              "<p><kbd>⌘</kbd> <kbd>스페이스 바</kbd>를 누르고 앱 이름의 앞 글자 몇 개를 친 다음 <kbd>Return</kbd>을 누릅니다. 가끔 쓰는 앱까지 모두 찾아 주고, 따로 설정할 것도 없습니다. "
              "macOS Tahoe부터는 Spotlight에 앱 보기(Spotlight를 연 채 <kbd>⌘</kbd> <kbd>1</kbd>)가 생겨 Launchpad를 대신합니다.</p>"
@@ -235,7 +234,7 @@ GUIDE = {
             ("7. ShortcutManager",
              "<p>제가 만드는 앱입니다. 왼쪽 <kbd>⌘</kbd>를 두 번 누르면 앱 여덟 개가 담긴 파이가 커서 자리에 열리고, 뒷면에 여덟 개가 더 있습니다. "
              "칸마다 키가 적혀 있는데, 왼손 자리의 <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd>과 <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd>입니다. "
-             "키를 누르면 그 앱이 앞으로 오고, 한 번 더 누르면 숨습니다. <kbd>2</kbd>를 누르면 파이가 뒷면으로, <kbd>1</kbd>을 누르면 앞면으로 돌아갑니다. 칸에 폴더를 넣으면 Finder에서 그 폴더가 열립니다.</p>"
+             "키를 누르자마자 그 앱이 바로 실행되고, 한 번 더 누르면 보던 화면으로 돌아갑니다. <kbd>2</kbd>를 누르면 파이가 뒷면으로, <kbd>1</kbd>을 누르면 앞면으로 돌아갑니다. 칸에 폴더를 넣으면 Finder에서 그 폴더가 열립니다.</p>"
              "{pie}"
              "<p>앱마다 키 조합을 외울 필요가 없습니다. 동작은 늘 같고, 누를 키는 칸에 적혀 있습니다. <kbd>⌘</kbd>를 길게 누르거나 단축키로 쓸 때는 파이가 열리지 않습니다. "
              "파이와 따로 앱마다 전역 단축키를 줄 수도 있고, macOS 단축키와 겹치면 알려 줍니다. "
@@ -264,6 +263,90 @@ GUIDE = {
         "updated": "2026년 12월 9일",
     },
 }
+
+# 두 번째 안내 글(command-tab.html): Command-Tab이 생각대로 안 될 때
+COMMAND_TAB = {
+    "en": {
+        "title": "Command-Tab on Mac: open minimized windows and switch between windows of one app",
+        "description": "Why Command-Tab switches to an app but shows no window, how to bring back a minimized window with Option, and how to move between windows of the same app on a Mac.",
+        "lead": "Command-Tab switches between whole apps. If every window of an app is minimized or closed, it can take you there and show nothing. "
+                "To bring back a minimized window, hold <kbd>Option</kbd> before you let go of <kbd>⌘</kbd>.",
+        "sections": [
+            ("Bring back a minimized window",
+             "<ol><li>Hold <kbd>⌘</kbd> and press <kbd>Tab</kbd> until the app is selected.</li>"
+             "<li>Keep <kbd>⌘</kbd> down and press and hold <kbd>Option</kbd>.</li>"
+             "<li>Let go of <kbd>⌘</kbd> first, then <kbd>Option</kbd>.</li></ol>"
+             "<p>If several windows are minimized, only one comes back, and it may not work in every app. If the window was closed, switch to the app and press <kbd>⌘</kbd> <kbd>N</kbd> to open a new one. Some apps use a different shortcut for that.</p>"
+             "<p>If you minimize windows often, hiding the app with <kbd>⌘</kbd> <kbd>H</kbd> is easier to undo: Command-Tab shows a hidden app again without the extra key.</p>"),
+            ("Switch between windows of the same app",
+             "<p>Press <kbd>⌘</kbd> <kbd>`</kbd> (the key above Tab). Add <kbd>Shift</kbd> to go the other way. "
+             "If your keyboard layout has another character there, look up <i>Move focus to next window</i> in System Settings › Keyboard › Keyboard Shortcuts › Keyboard and set the keys you like.</p>"
+             "<p>To see all of the front app's windows at once, press <kbd>Control</kbd> <kbd>↓</kbd>. "
+             '(<a href="https://support.apple.com/102650">Apple: Mac keyboard shortcuts</a>)</p>'),
+            ("More keys while the switcher is open",
+             "<p>Keep <kbd>⌘</kbd> down and use these on the selected app.</p>"
+             "<table><thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody>"
+             "<tr><td>← →</td><td>Move the selection</td></tr>"
+             "<tr><td>H</td><td>Hide the app, or show it again</td></tr>"
+             "<tr><td>Q</td><td>Quit the app</td></tr>"
+             "<tr><td>Esc</td><td>Close the switcher and stay where you are</td></tr>"
+             "</tbody></table>"),
+            ("The switcher appears on the wrong display",
+             "<p>With two displays, the switcher opens on the display that shows the Dock. Move the pointer to the bottom edge of the other display and hold it there for a moment; the Dock moves over, and so does the switcher. If your Dock is on the side of the screen, use that edge instead.</p>"
+             "<p>If the Dock doesn't move, check that <i>Displays have separate Spaces</i> is on in System Settings › Desktop &amp; Dock.</p>"),
+            ("When another tool fits better",
+             "<p>If you'd rather pick from window previews, like Alt+Tab on Windows, <a href=\"https://alt-tab.app\">AltTab</a> does that. The core features are free.</p>"
+             "<p>Command-Tab reorders your apps every time you switch, so if you move between the same eight or so, you have to look before you let go. I make ShortcutManager, an app for this. "
+             "Just double-tap <kbd>⌘</kbd> and a round menu opens right at your cursor, with a key on every slice. The app opens the moment you press its key. Press again to go back. An app with only minimized windows comes back with a window.</p>"
+             "<p>"
+             "Three slices are free, and one purchase unlocks all sixteen. It opens apps, folders and files, so it can't pick one window out of several. "
+             f'<a href="{store_link("cmdtab-en")}">ShortcutManager on the Mac App Store</a></p>'
+             '<p>Prices and permissions of the other options are in <a href="switch-apps.html">7 ways to switch apps compared</a>.</p>'),
+        ],
+        "updated": "December 24, 2026",
+    },
+    "ko": {
+        "title": "맥 Command-Tab으로 최소화한 창 열기, 같은 앱의 창 전환하기",
+        "description": "맥에서 Command-Tab을 눌러도 창이 안 보이는 이유와 Option으로 최소화한 창을 여는 방법, 같은 앱의 창을 바꾸는 단축키를 정리했습니다.",
+        "lead": "Command-Tab은 앱 단위로 바꾸는 단축키입니다. 그래서 창을 모두 최소화했거나 닫은 앱으로 가면 화면에 아무것도 나타나지 않을 수 있습니다. "
+                "최소화한 창을 열려면 <kbd>⌘</kbd>에서 손을 떼기 전에 <kbd>Option</kbd>을 누르세요.",
+        "sections": [
+            ("최소화한 창 다시 열기",
+             "<ol><li><kbd>⌘</kbd>를 누른 채 <kbd>Tab</kbd>을 눌러 앱을 고릅니다.</li>"
+             "<li><kbd>⌘</kbd>를 계속 누르면서 <kbd>Option</kbd>도 누릅니다.</li>"
+             "<li><kbd>⌘</kbd>에서 먼저 손을 떼고, 그다음 <kbd>Option</kbd>에서도 손을 뗍니다.</li></ol>"
+             "<p>창을 여러 개 최소화했다면 하나만 돌아오고, 앱에 따라 동작하지 않을 수도 있습니다. 창을 닫은 경우에는 앱으로 간 다음 <kbd>⌘</kbd> <kbd>N</kbd>으로 새 창을 여세요. 새 창 단축키가 다른 앱도 있습니다.</p>"
+             "<p>창을 자주 최소화한다면 <kbd>⌘</kbd> <kbd>H</kbd>로 앱을 가리는 편이 편합니다. 가린 앱은 Command-Tab만으로 다시 나타납니다.</p>"),
+            ("같은 앱의 창끼리 바꾸기",
+             "<p><kbd>⌘</kbd> <kbd>`</kbd>를 누릅니다. Tab 바로 위에 있는 키이고, <kbd>Shift</kbd>를 더하면 반대 순서로 바뀝니다. "
+             "키보드 배열이 달라 그 자리에 다른 글자가 있거나 키가 불편하면 시스템 설정 › 키보드 › 키보드 단축키 › 키보드에서 <i>다음 윈도우로 초점 이동</i>을 찾아 다른 조합으로 바꿀 수 있습니다.</p>"
+             "<p>지금 쓰는 앱의 창을 한꺼번에 보려면 <kbd>Control</kbd> <kbd>↓</kbd>를 누릅니다. "
+             '(<a href="https://support.apple.com/ko-kr/102650">Apple: Mac 키보드 단축키</a>)</p>'),
+            ("앱 전환기가 떠 있을 때 쓰는 키",
+             "<p><kbd>⌘</kbd>를 누르고 있는 동안, 고른 앱에 아래 키를 쓸 수 있습니다.</p>"
+             "<table><thead><tr><th>키</th><th>동작</th></tr></thead><tbody>"
+             "<tr><td>← →</td><td>다른 앱 고르기</td></tr>"
+             "<tr><td>H</td><td>앱 가리기, 다시 누르면 보이기</td></tr>"
+             "<tr><td>Q</td><td>앱 종료</td></tr>"
+             "<tr><td>Esc</td><td>바꾸지 않고 전환기 닫기</td></tr>"
+             "</tbody></table>"),
+            ("전환기가 다른 모니터에 나타날 때",
+             "<p>모니터가 두 대면 앱 전환기는 Dock이 있는 쪽에 뜹니다. 원하는 모니터의 맨 아래로 포인터를 옮기고 잠시 기다리면 Dock이 그쪽으로 옮겨 오고, 전환기도 거기에 나타납니다. Dock을 화면 옆에 두었다면 그쪽 가장자리로 옮기세요.</p>"
+             "<p>Dock이 옮겨 오지 않으면 시스템 설정 › 데스크탑 및 Dock에서 <i>각각의 Spaces가 있는 디스플레이</i>가 켜져 있는지 확인하세요.</p>"),
+            ("다른 앱이 더 맞는 경우",
+             "<p>윈도우의 Alt + Tab처럼 창 미리보기를 보고 고르고 싶다면 <a href=\"https://alt-tab.app\">AltTab</a>이 맞습니다. 기본 기능은 무료입니다.</p>"
+             "<p>Command-Tab은 앱 순서가 매번 바뀝니다. 앱 여덟 개쯤을 계속 오가면 손을 떼기 전에 매번 화면을 봐야 합니다. 제가 만드는 ShortcutManager는 이럴 때 쓰는 앱입니다. "
+             "<kbd>⌘</kbd>만 두 번 누르면 마우스 끝에 바로 메뉴가 뜨고, 칸에 적힌 키를 누르자마자 앱이 바로 실행됩니다. 다시 누르면 보던 화면으로 돌아갑니다. 창을 모두 최소화한 앱도 창과 함께 돌아옵니다.</p>"
+             "<p>"
+             "세 칸은 무료이고, 한 번 결제하면 열여섯 칸을 모두 씁니다. 앱과 폴더, 파일을 여는 앱이라서 여러 창 가운데 하나를 고를 수는 없습니다. "
+             f'<a href="{store_link("cmdtab-ko")}">Mac App Store에서 ShortcutManager 보기</a></p>'
+             '<p>다른 방법들의 가격과 권한은 <a href="switch-apps.html">앱 바꾸는 방법 7가지 비교</a>에 있습니다.</p>'),
+        ],
+        "updated": "2026년 12월 24일",
+    },
+}
+
+GUIDES = {"switch-apps": GUIDE, "command-tab": COMMAND_TAB}
 
 e = html.escape
 
@@ -324,9 +407,9 @@ def home(lang):
     body = f"""<section class="hero">
   <h1>{e(t["tagline"])}</h1>
   <p class="lead">{e(t["lead"])}</p>
-  <p><a class="button" href="{STORE}">{e(t["download"])}</a></p>
+  <p><a class="button" href="{e(store_link("web-" + lang))}">{e(t["download"])}</a></p>
   <p class="small">{e(t["requires"])}</p>
-  {video(lang, "pie", t["tagline"])}
+  {video(lang, "preview", t["tagline"])}
 </section>
 <section><h2>{e(t["how"])}</h2><ol class="steps">{steps}</ol></section>
 <section class="split"><div><h2>{e(t["setup"])}</h2><p>{e(t["setup_text"])}</p></div>
@@ -334,7 +417,7 @@ def home(lang):
 <section><h2>{e(t["shortcut"])}</h2><p>{e(t["shortcut_text"])}</p>{video(lang, "shortcut", t["shortcut"])}</section>
 <section class="cards"><div><h2>{e(t["price"])}</h2><ul>{prices}</ul></div>
   <div><h2>{e(t["private"])}</h2><p>{e(t["private_text"])}</p><p><a href="privacy.html">{e(t["private_link"])}</a></p></div></section>
-<section class="hero"><p><a class="button" href="{STORE}">{e(t["download"])}</a></p>
+<section class="hero"><p><a class="button" href="{e(store_link("web-" + lang))}">{e(t["download"])}</a></p>
   <p><a href="https://macpip.com/apps/shortcutmanager?ref=badge"><img src="https://macpip.com/badge/shortcutmanager.svg" height="58" alt="Listed on MacPip"></a></p></section>"""
     return page(lang, "index", f'ShortcutManager: {t["tagline"]}', t["description"], body)
 
@@ -353,13 +436,13 @@ def support(lang):
     return page(lang, "support", f'{t["support_title"]} | ShortcutManager', html.unescape(t["support_lead"]).split("<")[0] + MAIL, body)
 
 
-def guide(lang):
-    g = GUIDE[lang]
-    pie = video(lang, "pie", TEXT[lang]["tagline"])
+def guide(lang, name):
+    g = GUIDES[name][lang]
+    pie = video(lang, "preview", TEXT[lang]["tagline"])
     sections = "".join(f"<h2>{e(h)}</h2>{body.replace('{pie}', pie)}" for h, body in g["sections"])
     body = (f'<article class="guide"><h1>{e(g["title"])}</h1><p class="lead">{g["lead"]}</p>{sections}'
             f'<p class="small">{e(TEXT[lang]["updated"])}: {g["updated"]}</p></article>')
-    return page(lang, "switch-apps", g["title"], g["description"], body)
+    return page(lang, name, g["title"], g["description"], body)
 
 
 INDEX = f"""<!doctype html>
@@ -449,8 +532,9 @@ for lang in LANGS:
     write(f"{lang}/index.html", home(lang))
     write(f"{lang}/privacy.html", privacy(lang))
     write(f"{lang}/support.html", support(lang))
-    write(f"{lang}/switch-apps.html", guide(lang))
-urls = [f"{BASE}/{lang}/{p}" for lang in LANGS for p in ("", "switch-apps.html", "privacy.html", "support.html")]
+    for name in GUIDES:
+        write(f"{lang}/{name}.html", guide(lang, name))
+urls = [f"{BASE}/{lang}/{p}" for lang in LANGS for p in ("", *(f"{g}.html" for g in GUIDES), "privacy.html", "support.html")]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
-print("built", 1 + 4 * len(LANGS), "pages")
+print("built", 1 + (3 + len(GUIDES)) * len(LANGS), "pages")
